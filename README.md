@@ -18,7 +18,7 @@
 | Members | [Names] |
 | Selected textbook lesson | Lesson [3 or 5] |
 | Lesson topic | [Topic] |
-| Target learners | [School level and grade] |
+| Target learners | [Middle School Grade 1 students] |
 | Lesson duration | [e.g., 45 minutes] |
 | Learning Focus 1 | [Language learning area] |
 | Learning Focus 2 | [Language learning area] |
