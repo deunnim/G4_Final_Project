@@ -64,7 +64,7 @@ def connect(url):
     return engine
 
 
-def sign_in(engine, class_id, student_id, name):
+def register_student(engine, class_id, student_id, name):
     if not (ID.fullmatch(class_id) and ID.fullmatch(student_id)):
         return False
     if not (1 <= len(name) <= 40 and name[0].isalpha()
@@ -77,15 +77,21 @@ def sign_in(engine, class_id, student_id, name):
             VALUES (:class_id,:student_id,'','')
             ON CONFLICT (class_id,student_id) DO NOTHING
         """), params)
-        connection.execute(text("""
+        inserted = connection.execute(text("""
             INSERT INTO birthday_student_names VALUES (:class_id,:student_id,:name)
             ON CONFLICT (class_id,student_id) DO NOTHING
-        """), params)
+            RETURNING student_id
+        """), params).scalar_one_or_none()
+    return inserted is not None
+
+
+def sign_in(engine, class_id, student_id, name):
+    with engine.connect() as connection:
         saved_name = connection.execute(text("""
             SELECT name FROM birthday_student_names
             WHERE class_id=:class_id AND student_id=:student_id
-        """), params).scalar_one()
-    return saved_name == name
+        """), {"class_id": class_id, "student_id": student_id}).scalar_one_or_none()
+    return saved_name is not None and saved_name == name
 
 
 def save_snapshot(engine, student, page, data):

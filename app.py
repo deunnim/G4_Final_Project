@@ -9,7 +9,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from sqlalchemy.exc import SQLAlchemyError
 
-from storage import connect, dashboard_rows, save_snapshot, sign_in
+from storage import connect, dashboard_rows, register_student, save_snapshot, sign_in
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {
@@ -94,18 +94,36 @@ def student_login(engine):
     </style>
     """)
     st.title("🎁 Birthday English")
-    st.write("학번과 이름을 입력하고 학습을 시작하세요.")
-    with st.form("student_login"):
+    if st.session_state.pop("registration_finished", False):
+        st.session_state.student_entry_mode = "로그인"
+        st.success("가입이 완료됐어요. 방금 등록한 학번과 이름으로 로그인하세요.")
+    mode = st.radio("학생 입장", ["로그인", "회원가입"],
+                    horizontal=True, key="student_entry_mode")
+    if mode == "회원가입":
+        st.write("처음 사용하는 학생은 학번과 이름을 등록하세요.")
+    else:
+        st.write("가입한 학번과 이름을 입력하세요.")
+    with st.form("student_entry_" + mode):
         student_id = st.text_input("학번", max_chars=24, placeholder="예: 20250008")
         raw_name = st.text_input("이름", max_chars=40, placeholder="예: 김하준")
-        submitted = st.form_submit_button("로그인", type="primary")
+        submitted = st.form_submit_button("가입하기" if mode == "회원가입" else "로그인",
+                                          type="primary")
     if not submitted:
         return
     class_id = setting("CLASS_ID", "class-1")
     student_id = student_id.strip()
     name = unicodedata.normalize("NFC", " ".join(raw_name.split()))
+    if not student_id or not name:
+        st.error("학번과 이름을 모두 입력해 주세요.")
+        return
+    if mode == "회원가입":
+        if not register_student(engine, class_id, student_id, name):
+            st.error("이미 가입한 학번이거나 입력 형식이 잘못됐어요. 이미 가입했다면 로그인해 주세요.")
+            return
+        st.session_state.registration_finished = True
+        st.rerun()
     if not sign_in(engine, class_id, student_id, name):
-        st.error("학번과 이름을 확인해 주세요. 이전에 입장했다면 처음 입력한 이름과 같아야 해요.")
+        st.error("등록된 학번과 이름을 확인해 주세요. 처음이라면 회원가입부터 진행하세요.")
         return
     st.session_state.student = {"class_id": class_id, "student_id": student_id, "name": name}
     st.session_state.notice = ""
@@ -166,7 +184,7 @@ def student_app(engine):
 
 
 try:
-    engine = database(setting("DATABASE_URL", "sqlite:///" + str(ROOT / "birthday.sqlite3")))
+    engine = database(setting("DATABASE_URL").strip() or "sqlite:///" + str(ROOT / "birthday.sqlite3"))
     if st.query_params.get("teacher") == "1":
         teacher(engine)
     else:
