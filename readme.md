@@ -15,15 +15,15 @@
 
 | Item | Description |
 |---|---|
-| Group | Group [Number] |
-| Members | [Names] |
-| Selected textbook lesson | Lesson [3 or 5] |
-| Lesson topic | [Topic] |
-| Target learners | [School level and grade] |
+| Group | Group 4 |
+| Members | 정든님(Leader), 정해윤, 김수현, 박정휴 |
+| Selected textbook lesson | Lesson 5 |
+| Lesson topic | Happy Birthday Around the World |
+| Target learners | Middle school student (Grade 1) |
 | Lesson duration | [e.g., 45 minutes] |
-| Learning Focus 1 | [Language learning area] |
-| Learning Focus 2 | [Language learning area] |
-| Streamlit website | [Website link] |
+| Learning Focus 1 | Speaking |
+| Learning Focus 2 | Writing |
+| Streamlit website | [[Website link]](https://happyb-day.streamlit.app/) |
 | Video tour | [Video link] |
 
 ## 2. Lesson Overview
@@ -205,7 +205,7 @@ and developing digital learning resources.]
 
 ---
 
-*Designed by Group [Number]*
+*Designed by Group 4*
 
 *Digital Literacy and English Education | Fall 2026*
 
