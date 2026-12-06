@@ -84,7 +84,40 @@ def teacher(engine):
                        buffer.getvalue().encode("utf-8-sig"), "birthday-learning.csv", "text/csv")
 
 
+def student_login(engine):
+    st.html("""
+    <style>
+    [data-testid="stAppViewContainer"] .block-container {
+        max-width: 38rem; padding: 2rem 1rem;
+    }
+    [data-testid="stForm"] { background: #fff; border-radius: 22px; }
+    </style>
+    """)
+    st.title("🎁 Birthday English")
+    st.write("학번과 이름을 입력하고 학습을 시작하세요.")
+    with st.form("student_login"):
+        student_id = st.text_input("학번", max_chars=24, placeholder="예: 20250008")
+        raw_name = st.text_input("이름", max_chars=40, placeholder="예: 김하준")
+        submitted = st.form_submit_button("로그인", type="primary")
+    if not submitted:
+        return
+    class_id = setting("CLASS_ID", "class-1")
+    student_id = student_id.strip()
+    name = unicodedata.normalize("NFC", " ".join(raw_name.split()))
+    if not sign_in(engine, class_id, student_id, name):
+        st.error("학번과 이름을 확인해 주세요. 이전에 입장했다면 처음 입력한 이름과 같아야 해요.")
+        return
+    st.session_state.student = {"class_id": class_id, "student_id": student_id, "name": name}
+    st.session_state.notice = ""
+    st.rerun()
+
+
 def student_app(engine):
+    student = st.session_state.get("student")
+    if student is None:
+        student_login(engine)
+        return
+
     documents, missing = lessons()
     if not (ROOT / "frontend" / "index.html").is_file():
         missing.append("frontend/index.html")
@@ -106,9 +139,7 @@ def student_app(engine):
     iframe[title$="birthday_hub"] { display:block; width:100%; border:0; }
     </style>
     """)
-    class_id = setting("CLASS_ID", "class-1")
-    event = hub(documents=documents, classId=class_id,
-                student=st.session_state.get("student"),
+    event = hub(documents=documents, student=student,
                 notice=st.session_state.get("notice", ""),
                 acknowledged=st.session_state.get("event_id"),
                 key="birthday_main", default=None)
@@ -119,19 +150,9 @@ def student_app(engine):
         return
     st.session_state.event_id = event_id
     action = event.get("action")
-    student = st.session_state.get("student")
     st.session_state.notice = ""
     try:
-        if action == "login" and student is None:
-            student_id = str(event.get("studentId", "")).strip()
-            name = unicodedata.normalize("NFC", " ".join(str(event.get("name", "")).split()))
-            if sign_in(engine, class_id, student_id, name):
-                st.session_state.student = {
-                    "class_id": class_id, "student_id": student_id, "name": name
-                }
-            else:
-                st.session_state.notice = "학번과 이름을 확인해 주세요. 등록된 학번은 처음 입력한 이름과 같아야 해요."
-        elif student and action in ("save", "logout"):
+        if action in ("save", "logout"):
             snapshots = event.get("snapshots")
             if isinstance(snapshots, dict):
                 for page in PAGES:
