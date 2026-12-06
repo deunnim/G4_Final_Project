@@ -40,28 +40,32 @@ def connect(url):
         url = "postgresql+psycopg://" + url.split("://", 1)[1]
     engine = create_engine(url, pool_pre_ping=True)
     with engine.begin() as connection:
-        connection.execute(text("""
-            CREATE TABLE IF NOT EXISTS birthday_students (
-                class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
-                salt TEXT NOT NULL, pin_hash TEXT NOT NULL,
-                PRIMARY KEY (class_id, student_id)
-            )
-        """))
-        connection.execute(text("""
-            CREATE TABLE IF NOT EXISTS birthday_student_names (
-                class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
-                name VARCHAR(40) NOT NULL,
-                PRIMARY KEY (class_id, student_id)
-            )
-        """))
-        connection.execute(text("""
-            CREATE TABLE IF NOT EXISTS birthday_snapshots (
-                class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
-                page VARCHAR(20) NOT NULL, metrics TEXT NOT NULL, updated_at TEXT NOT NULL,
-                PRIMARY KEY (class_id, student_id, page)
-            )
-        """))
+        ensure_schema(connection)
     return engine
+
+
+def ensure_schema(connection):
+    connection.execute(text("""
+        CREATE TABLE IF NOT EXISTS birthday_students (
+            class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
+            salt TEXT NOT NULL, pin_hash TEXT NOT NULL,
+            PRIMARY KEY (class_id, student_id)
+        )
+    """))
+    connection.execute(text("""
+        CREATE TABLE IF NOT EXISTS birthday_student_names (
+            class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
+            name VARCHAR(40) NOT NULL,
+            PRIMARY KEY (class_id, student_id)
+        )
+    """))
+    connection.execute(text("""
+        CREATE TABLE IF NOT EXISTS birthday_snapshots (
+            class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
+            page VARCHAR(20) NOT NULL, metrics TEXT NOT NULL, updated_at TEXT NOT NULL,
+            PRIMARY KEY (class_id, student_id, page)
+        )
+    """))
 
 
 def register_student(engine, class_id, student_id, name):
@@ -92,6 +96,7 @@ def register_sqlite_student(engine, params):
     with engine.begin() as connection:
         # Serialize the existence check and registration, including on older schemas.
         connection.exec_driver_sql("BEGIN IMMEDIATE")
+        ensure_schema(connection)
         exists = connection.execute(text("""
             SELECT 1 FROM birthday_student_names
             WHERE class_id=:class_id AND student_id=:student_id
