@@ -89,6 +89,20 @@ def show_database_error(stage, error):
     original = getattr(error, "orig", None)
     code = getattr(original, "sqlstate", None) or getattr(original, "sqlite_errorname", None)
     code = code if isinstance(code, str) and re.fullmatch(r"[A-Z0-9_]{1,40}", code) else type(error).__name__
+    reason = ""
+    if code == "SQLITE_ERROR":
+        message = str(original).lower()
+        for pattern, label in (
+            ("no such table", "테이블 누락"),
+            ("no such column", "컬럼 누락"),
+            ("has no column named", "컬럼 누락"),
+            ("primary key or unique constraint", "고유 키 불일치"),
+            ("foreign key mismatch", "외래 키 불일치"),
+            ("syntax error", "SQL 문법 오류"),
+        ):
+            if pattern in message:
+                reason = " · " + label
+                break
     if code in {"25006", "42501"} or code.startswith("SQLITE_READONLY"):
         detail = "데이터베이스에 쓰기 권한이 없어요. PostgreSQL은 쓰기 권한이 있는 계정인지, SQLite는 서버에서 파일에 쓸 수 있는지 확인해 주세요."
     elif code.startswith(("SQLITE_BUSY", "SQLITE_LOCKED")):
@@ -98,7 +112,7 @@ def show_database_error(stage, error):
     else:
         detail = "서버의 데이터베이스 설정을 확인해 주세요."
     st.error(f"{stage} 중 데이터베이스 오류가 발생했어요. {detail}")
-    st.caption(f"진단 코드 · {code}")
+    st.caption(f"진단 코드 · {code}{reason}")
 
 
 def student_login(engine):

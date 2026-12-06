@@ -71,6 +71,9 @@ def register_student(engine, class_id, student_id, name):
             and all(char.isalpha() or char in " -'·" for char in name)):
         return False
     params = {"class_id": class_id, "student_id": student_id, "name": name}
+    if engine.dialect.name == "sqlite":
+        return register_sqlite_student(engine, params)
+
     with engine.begin() as connection:
         connection.execute(text("""
             INSERT INTO birthday_students (class_id,student_id,salt,pin_hash)
@@ -78,10 +81,37 @@ def register_student(engine, class_id, student_id, name):
             ON CONFLICT (class_id,student_id) DO NOTHING
         """), params)
         inserted = connection.execute(text("""
-            INSERT INTO birthday_student_names VALUES (:class_id,:student_id,:name)
+            INSERT INTO birthday_student_names (class_id,student_id,name)
+            VALUES (:class_id,:student_id,:name)
             ON CONFLICT (class_id,student_id) DO NOTHING
         """), params)
         return inserted.rowcount == 1
+
+
+def register_sqlite_student(engine, params):
+    with engine.begin() as connection:
+        # Serialize the existence check and registration, including on older schemas.
+        connection.exec_driver_sql("BEGIN IMMEDIATE")
+        exists = connection.execute(text("""
+            SELECT 1 FROM birthday_student_names
+            WHERE class_id=:class_id AND student_id=:student_id
+            LIMIT 1
+        """), params).scalar_one_or_none()
+        if exists:
+            return False
+        connection.execute(text("""
+            INSERT INTO birthday_students (class_id,student_id,salt,pin_hash)
+            SELECT :class_id,:student_id,'',''
+            WHERE NOT EXISTS (
+                SELECT 1 FROM birthday_students
+                WHERE class_id=:class_id AND student_id=:student_id
+            )
+        """), params)
+        connection.execute(text("""
+            INSERT INTO birthday_student_names (class_id,student_id,name)
+            VALUES (:class_id,:student_id,:name)
+        """), params)
+    return True
 
 
 def sign_in(engine, class_id, student_id, name):
