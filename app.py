@@ -13,6 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from storage import connect, dashboard_rows, register_student, save_snapshot, sign_in, student_snapshots
 
 ROOT = Path(__file__).resolve().parent
+BUILD_LABEL = "통합 리포트 버전 · R12"
 PAGES = {
     "vocabulary": "Final_vocabulary.html",
     "grammar": "Final_grammar.html",
@@ -34,7 +35,6 @@ def database(url):
     return connect(url)
 
 
-@st.cache_data
 def lessons():
     documents, missing = {}, []
     for key, filename in PAGES.items():
@@ -125,6 +125,7 @@ def student_login(engine):
     </style>
     """)
     st.title("🎁 Birthday English")
+    st.caption(BUILD_LABEL)
     if st.session_state.pop("registration_finished", False):
         st.session_state.student_entry_mode = "로그인"
         st.success("가입이 완료됐어요. 방금 등록한 학번과 이름으로 로그인하세요.")
@@ -189,20 +190,20 @@ def student_app(engine):
         )
         return
 
-    hub = components.declare_component("birthday_hub", path=str(ROOT / "frontend"))
+    hub = components.declare_component("birthday_hub_r12", path=str(ROOT / "frontend"))
 
     st.html("""
     <style>
     [data-testid="stHeader"], #MainMenu, footer { display: none; }
     [data-testid="stAppViewContainer"] .block-container { max-width: none; padding: 0; }
-    iframe[title$="birthday_hub"] { display:block; width:100%; border:0; }
+    iframe[title$="birthday_hub_r12"] { display:block; width:100%; border:0; }
     </style>
     """)
     event = hub(documents=documents, student=student,
                 saved_metrics=student_snapshots(engine, student),
                 notice=st.session_state.get("notice", ""),
                 acknowledged=st.session_state.get("event_id"),
-                key="birthday_main", default=None)
+                key="birthday_main_r12", default=None)
     if not isinstance(event, dict) or event.get("id") == st.session_state.get("event_id"):
         return
     event_id = event.get("id")
