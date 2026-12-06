@@ -2,7 +2,7 @@ import csv
 import hmac
 import io
 import os
-import time
+import unicodedata
 from pathlib import Path
 
 import streamlit as st
@@ -107,8 +107,7 @@ def student_app(engine):
     </style>
     """)
     class_id = setting("CLASS_ID", "class-1")
-    access = setting("CLASS_CODE")
-    event = hub(documents=documents, classId=class_id, configured=bool(access),
+    event = hub(documents=documents, classId=class_id,
                 student=st.session_state.get("student"),
                 notice=st.session_state.get("notice", ""),
                 acknowledged=st.session_state.get("event_id"),
@@ -124,20 +123,14 @@ def student_app(engine):
     st.session_state.notice = ""
     try:
         if action == "login" and student is None:
-            now = time.monotonic()
-            last_attempt = st.session_state.get("last_attempt")
-            if last_attempt is not None and now - last_attempt < 2:
-                st.session_state.notice = "잠시 후 다시 시도해 주세요."
+            student_id = str(event.get("studentId", "")).strip()
+            name = unicodedata.normalize("NFC", " ".join(str(event.get("name", "")).split()))
+            if sign_in(engine, class_id, student_id, name):
+                st.session_state.student = {
+                    "class_id": class_id, "student_id": student_id, "name": name
+                }
             else:
-                st.session_state.last_attempt = now
-                student_id = str(event.get("studentId", "")).strip()
-                pin, code = (str(event.get(field, ""))[:128] for field in ("pin", "code"))
-                if access and hmac.compare_digest(code.encode(), access.encode()) and sign_in(
-                    engine, class_id, student_id, pin
-                ):
-                    st.session_state.student = {"class_id": class_id, "student_id": student_id}
-                else:
-                    st.session_state.notice = "수업 코드, 학생 ID, PIN을 확인해 주세요."
+                st.session_state.notice = "학번과 이름을 확인해 주세요. 등록된 학번은 처음 입력한 이름과 같아야 해요."
         elif student and action in ("save", "logout"):
             snapshots = event.get("snapshots")
             if isinstance(snapshots, dict):

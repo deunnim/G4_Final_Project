@@ -1,8 +1,5 @@
-import hashlib
-import hmac
 import json
 import re
-import secrets
 from datetime import datetime, timezone
 
 from sqlalchemy import create_engine, text
@@ -51,6 +48,13 @@ def connect(url):
             )
         """))
         connection.execute(text("""
+            CREATE TABLE IF NOT EXISTS birthday_student_names (
+                class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
+                name VARCHAR(40) NOT NULL,
+                PRIMARY KEY (class_id, student_id)
+            )
+        """))
+        connection.execute(text("""
             CREATE TABLE IF NOT EXISTS birthday_snapshots (
                 class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
                 page VARCHAR(20) NOT NULL, metrics TEXT NOT NULL, updated_at TEXT NOT NULL,
@@ -60,26 +64,28 @@ def connect(url):
     return engine
 
 
-def pin_hash(pin, salt):
-    return hashlib.pbkdf2_hmac("sha256", pin.encode(), bytes.fromhex(salt), 600_000).hex()
-
-
-def sign_in(engine, class_id, student_id, pin):
-    if not (ID.fullmatch(class_id) and ID.fullmatch(student_id) and re.fullmatch(r"[0-9]{6,12}", pin)):
+def sign_in(engine, class_id, student_id, name):
+    if not (ID.fullmatch(class_id) and ID.fullmatch(student_id)):
         return False
-    params = {"class_id": class_id, "student_id": student_id}
-    query = text("""SELECT salt, pin_hash FROM birthday_students
-                    WHERE class_id=:class_id AND student_id=:student_id""")
+    if not (1 <= len(name) <= 40 and name[0].isalpha()
+            and all(char.isalpha() or char in " -'·" for char in name)):
+        return False
+    params = {"class_id": class_id, "student_id": student_id, "name": name}
     with engine.begin() as connection:
-        account = connection.execute(query, params).first()
-        if account is None:
-            salt = secrets.token_hex(16)
-            connection.execute(text("""
-                INSERT INTO birthday_students VALUES (:class_id,:student_id,:salt,:digest)
-                ON CONFLICT (class_id,student_id) DO NOTHING
-            """), {**params, "salt": salt, "digest": pin_hash(pin, salt)})
-            account = connection.execute(query, params).one()
-    return hmac.compare_digest(account.pin_hash, pin_hash(pin, account.salt))
+        connection.execute(text("""
+            INSERT INTO birthday_students (class_id,student_id,salt,pin_hash)
+            VALUES (:class_id,:student_id,'','')
+            ON CONFLICT (class_id,student_id) DO NOTHING
+        """), params)
+        connection.execute(text("""
+            INSERT INTO birthday_student_names VALUES (:class_id,:student_id,:name)
+            ON CONFLICT (class_id,student_id) DO NOTHING
+        """), params)
+        saved_name = connection.execute(text("""
+            SELECT name FROM birthday_student_names
+            WHERE class_id=:class_id AND student_id=:student_id
+        """), params).scalar_one()
+    return saved_name == name
 
 
 def save_snapshot(engine, student, page, data):
@@ -103,15 +109,17 @@ def save_snapshot(engine, student, page, data):
 def dashboard_rows(engine):
     with engine.connect() as connection:
         rows = connection.execute(text("""
-            SELECT s.class_id,s.student_id,p.page,p.metrics,p.updated_at
-            FROM birthday_students s LEFT JOIN birthday_snapshots p
+            SELECT s.class_id,s.student_id,n.name,p.page,p.metrics,p.updated_at
+            FROM birthday_students s LEFT JOIN birthday_student_names n
+            ON s.class_id=n.class_id AND s.student_id=n.student_id
+            LEFT JOIN birthday_snapshots p
             ON s.class_id=p.class_id AND s.student_id=p.student_id
             ORDER BY s.class_id,s.student_id,p.page
         """)).mappings().all()
     students = {}
     for row in rows:
         key = (row["class_id"], row["student_id"])
-        student = students.setdefault(key, {"반": key[0], "학생 ID": key[1], "최근 저장 (UTC)": ""})
+        student = students.setdefault(key, {"반": key[0], "학번": key[1], "이름": row["name"] or "", "최근 저장 (UTC)": ""})
         if row["page"]:
             values = json.loads(row["metrics"])
             student.update({

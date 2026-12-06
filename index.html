@@ -51,13 +51,10 @@ li{margin-block:.3em}
   <h2 tabindex="-1">Home</h2>
   <p>어휘와 문법을 익힌 뒤, 생일 이야기를 듣고 캠프 친구들과 인터뷰해요.</p>
   <form id="login">
-    <label for="student-id">학생 ID</label>
-    <input id="student-id" required maxlength="24" autocomplete="username" placeholder="예: student08">
-    <label for="class-code">수업 코드</label>
-    <input id="class-code" type="password" required maxlength="128" autocomplete="off">
-    <label for="pin">내 PIN</label>
-    <input id="pin" type="password" required pattern="[0-9]{6,12}" inputmode="numeric" autocomplete="current-password">
-    <p>처음에는 숫자 6~12자리 PIN을 정해 주세요. 다음에도 같은 ID와 PIN을 사용하세요.</p>
+    <label for="student-id">학번</label>
+    <input id="student-id" required maxlength="24" autocomplete="off" placeholder="예: 20250008">
+    <label for="student-name">이름</label>
+    <input id="student-name" required maxlength="40" autocomplete="name" placeholder="예: 김하준">
     <button class="primary" id="login-button">로그인</button>
   </form>
   <button type="button" class="primary" id="start" data-open="introduction" hidden>학습 시작 →</button>
@@ -91,7 +88,6 @@ const $ = id => document.getElementById(id);
 let lessons = {};
 let student = null;
 let pending = null;
-let configured = false;
 const lastSaved = {};
 const streamlit = (type, fields={}) =>
   window.parent.postMessage({isStreamlitMessage:true,type,...fields},"*");
@@ -122,7 +118,7 @@ function saveProgress() {
 function updateLoginControls() {
   $("login").hidden=Boolean(student);
   $("start").hidden=$("logout").hidden=!student;
-  $("login-button").disabled=!configured || Boolean(pending);
+  $("login-button").disabled=Boolean(pending);
   $("logout").disabled=Boolean(pending);
   for (const btn of $("menu").children) btn.disabled=!student && btn.dataset.open!=="home";
 }
@@ -131,7 +127,6 @@ window.addEventListener("message",event=>{
   if (event.source!==window.parent || event.data?.type!=="streamlit:render") return;
   const args=event.data.args;
   lessons=args.documents;
-  configured=args.configured;
   if(pending && args.acknowledged===pending.id){
     if(!args.notice)for(const [key,value] of Object.entries(pending.snapshots||{})){
       lastSaved[key]=JSON.stringify(value);
@@ -146,9 +141,9 @@ window.addEventListener("message",event=>{
   }
   student=args.student;
   $("student-label").textContent=student
-    ? student.class_id+" · "+student.student_id
+    ? (student.name || "")+" · "+student.student_id
     : "로그인 후 활동을 선택하세요.";
-  $("notice").textContent=args.notice || (configured?"":"교사가 수업 코드를 설정하면 로그인할 수 있어요.");
+  $("notice").textContent=args.notice || "";
   updateLoginControls();
   if(!$("review-notes").children.length){
     const reading=new DOMParser().parseFromString(lessons.activity1,"text/html");
@@ -159,8 +154,7 @@ window.addEventListener("message",event=>{
 
 $("login").addEventListener("submit",event=>{
   event.preventDefault();
-  send("login",{studentId:$("student-id").value.trim(),code:$("class-code").value,pin:$("pin").value});
-  $("pin").value="";
+  send("login",{studentId:$("student-id").value.trim(),name:$("student-name").value.trim()});
 });
 $("logout").onclick=()=>{
   const frame=frames.get(current);
