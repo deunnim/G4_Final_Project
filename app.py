@@ -3479,7 +3479,7 @@ def database(url):
 @st.cache_resource
 def load_bundled_ui():
     payload = json.loads(zlib.decompress(base64.b85decode(BUNDLED_HTML)))
-    directory = tempfile.TemporaryDirectory(prefix="birthday-english-r13-")
+    directory = tempfile.TemporaryDirectory(prefix="birthday-english-lesson5-cover-")
     (Path(directory.name) / "index.html").write_text(payload["frontend"], encoding="utf-8")
     return directory, payload["lessons"]
 
@@ -3615,20 +3615,20 @@ def student_app(engine):
         return
 
     assets, documents = load_bundled_ui()
-    hub = components.declare_component("birthday_hub_r13", path=assets.name)
+    hub = components.declare_component("birthday_hub_lesson5_cover", path=assets.name)
 
     st.html("""
     <style>
     [data-testid="stHeader"], #MainMenu, footer { display: none; }
     [data-testid="stAppViewContainer"] .block-container { max-width: none; padding: 0; }
-    iframe[title$="birthday_hub_r13"] { display:block; width:100%; border:0; }
+    iframe[title$="birthday_hub_lesson5_cover"] { display:block; width:100%; border:0; }
     </style>
     """)
     event = hub(documents=documents, student=student,
                 saved_metrics=student_snapshots(engine, student),
                 notice=st.session_state.get("notice", ""),
                 acknowledged=st.session_state.get("event_id"),
-                key="birthday_main_r13", default=None)
+                key="birthday_main_lesson5_cover", default=None)
     if not isinstance(event, dict) or event.get("id") == st.session_state.get("event_id"):
         return
     event_id = event.get("id")
