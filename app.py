@@ -1,7 +1,15 @@
-import json
+import csv
+import hmac
+import io
+import os
+import time
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
+from sqlalchemy.exc import SQLAlchemyError
+
+from storage import connect, dashboard_rows, save_snapshot, sign_in
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {
@@ -10,46 +18,139 @@ PAGES = {
     "activity1": "Final_Learning_Activity_2.html",
     "activity2": "Final_Learning_Activity_1.html",
 }
-
-
-def find_lesson(filename):
-    for folder in (ROOT / "html", ROOT):
-        path = folder / filename
-        if path.is_file():
-            return path
-    return None
-
-
-def build_hub():
-    paths = {key: find_lesson(name) for key, name in PAGES.items()}
-    missing = [PAGES[key] for key, path in paths.items() if path is None]
-    template = ROOT / "hub.html"
-    if not template.is_file():
-        missing.append("hub.html")
-    if missing:
-        st.error("배포에 필요한 HTML 파일이 빠져 있어요.")
-        st.code("\n".join(missing), language="text")
-        st.markdown(
-            "GitHub에서 `hub.html`을 `app.py`와 같은 폴더에 올려 주세요. "
-            "학습용 HTML 네 개는 그 폴더 또는 그 안의 `html/` 폴더에 "
-            "파일명 그대로 올려 주세요."
-        )
-        st.stop()
-
-    documents = {
-        key: path.read_text(encoding="utf-8-sig") for key, path in paths.items()
-    }
-    payload = json.dumps(documents, ensure_ascii=False).replace("<", "\\u003c")
-    return template.read_text(encoding="utf-8-sig").replace(
-        "__LESSON_DOCUMENTS__", payload, 1
-    )
-
-
 st.set_page_config(page_title="Birthday English", page_icon="🎂", layout="wide")
-st.html("""
-<style>
-[data-testid="stHeader"], #MainMenu, footer { display: none; }
-[data-testid="stAppViewContainer"] .block-container { max-width: none; padding: 0; }
-</style>
-""")
-st.iframe(build_hub(), alt="Birthday English · 학습 메뉴와 활동")
+hub = components.declare_component("birthday_hub", path=str(ROOT / "frontend"))
+
+
+def setting(name, default=""):
+    try:
+        return str(st.secrets.get(name, os.getenv(name, default)))
+    except FileNotFoundError:
+        return os.getenv(name, default)
+
+
+@st.cache_resource
+def database(url):
+    return connect(url)
+
+
+@st.cache_data
+def lessons():
+    documents, missing = {}, []
+    for key, filename in PAGES.items():
+        path = next((folder / filename for folder in (ROOT / "html", ROOT)
+                     if (folder / filename).is_file()), None)
+        if path is None:
+            missing.append(filename)
+        else:
+            documents[key] = path.read_text(encoding="utf-8-sig")
+    return documents, missing
+
+
+def teacher(engine):
+    st.title("🎁 Birthday English · 교사용")
+    password = setting("TEACHER_PASSWORD")
+    if not password:
+        st.info("교사용 화면을 열려면 Secrets에 TEACHER_PASSWORD를 설정해 주세요.")
+        return
+    if not st.session_state.get("teacher"):
+        with st.form("teacher_login"):
+            entered = st.text_input("교사용 비밀번호", type="password")
+            submitted = st.form_submit_button("로그인")
+        if submitted:
+            if hmac.compare_digest(entered.encode(), password.encode()):
+                st.session_state.teacher = True
+                st.rerun()
+            st.error("비밀번호를 확인해 주세요.")
+        return
+    if st.button("로그아웃"):
+        st.session_state.teacher = False
+        st.rerun()
+    st.caption("활동별 최근 저장값입니다. 재제출한 점수는 새 기록으로 갱신됩니다.")
+    rows = dashboard_rows(engine)
+    groups = sorted({row["반"] for row in rows})
+    selected = st.selectbox("반 필터", ["전체", *groups])
+    rows = [row for row in rows if selected == "전체" or row["반"] == selected]
+    if not rows:
+        st.info("아직 저장된 학습 기록이 없어요.")
+        return
+    columns = list(dict.fromkeys(key for row in rows for key in row))
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(rows)
+    st.metric("학생 수", len(rows))
+    st.dataframe(rows, hide_index=True)
+    st.download_button("학습 기록 CSV 다운로드",
+                       buffer.getvalue().encode("utf-8-sig"), "birthday-learning.csv", "text/csv")
+
+
+def student_app(engine):
+    documents, missing = lessons()
+    if not (ROOT / "frontend" / "index.html").is_file():
+        missing.append("frontend/index.html")
+    if missing:
+        st.error("배포에 필요한 파일을 확인해 주세요.")
+        st.code("\n".join(missing))
+        return
+
+    st.html("""
+    <style>
+    [data-testid="stHeader"], #MainMenu, footer { display: none; }
+    [data-testid="stAppViewContainer"] .block-container { max-width: none; padding: 0; }
+    iframe[title$="birthday_hub"] { display:block; width:100%; border:0; }
+    </style>
+    """)
+    class_id = setting("CLASS_ID", "class-1")
+    access = setting("CLASS_CODE")
+    event = hub(documents=documents, classId=class_id, configured=bool(access),
+                student=st.session_state.get("student"),
+                notice=st.session_state.get("notice", ""),
+                acknowledged=st.session_state.get("event_id"),
+                key="birthday_main", default=None)
+    if not isinstance(event, dict) or event.get("id") == st.session_state.get("event_id"):
+        return
+    event_id = event.get("id")
+    if not isinstance(event_id, str) or len(event_id) > 80:
+        return
+    st.session_state.event_id = event_id
+    action = event.get("action")
+    student = st.session_state.get("student")
+    st.session_state.notice = ""
+    try:
+        if action == "login" and student is None:
+            now = time.monotonic()
+            last_attempt = st.session_state.get("last_attempt")
+            if last_attempt is not None and now - last_attempt < 2:
+                st.session_state.notice = "잠시 후 다시 시도해 주세요."
+            else:
+                st.session_state.last_attempt = now
+                student_id = str(event.get("studentId", "")).strip()
+                pin, code = (str(event.get(field, ""))[:128] for field in ("pin", "code"))
+                if access and hmac.compare_digest(code.encode(), access.encode()) and sign_in(
+                    engine, class_id, student_id, pin
+                ):
+                    st.session_state.student = {"class_id": class_id, "student_id": student_id}
+                else:
+                    st.session_state.notice = "수업 코드, 학생 ID, PIN을 확인해 주세요."
+        elif student and action in ("save", "logout"):
+            snapshots = event.get("snapshots")
+            if isinstance(snapshots, dict):
+                for page in PAGES:
+                    if page in snapshots:
+                        save_snapshot(engine, student, page, snapshots[page])
+            if action == "logout":
+                st.session_state.pop("student", None)
+    except SQLAlchemyError:
+        st.session_state.notice = "기록을 저장하지 못했어요. 잠시 후 다시 시도해 주세요."
+    st.rerun()
+
+
+try:
+    engine = database(setting("DATABASE_URL", "sqlite:///" + str(ROOT / "birthday.sqlite3")))
+    if st.query_params.get("teacher") == "1":
+        teacher(engine)
+    else:
+        student_app(engine)
+except SQLAlchemyError:
+    st.error("학습 기록 데이터베이스에 연결할 수 없어요. DATABASE_URL 설정을 확인해 주세요.")

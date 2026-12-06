@@ -1,0 +1,126 @@
+import hashlib
+import hmac
+import json
+import re
+import secrets
+from datetime import datetime, timezone
+
+from sqlalchemy import create_engine, text
+
+ID = re.compile(r"[A-Za-z0-9가-힣][A-Za-z0-9가-힣_-]{0,23}")
+METRICS = {
+    "vocabulary": ("questions", "correct", "reviewed", "seconds"),
+    "grammar": ("score", "total", "wh_score", "wh_total", "ord_score",
+                "ord_total", "order_score", "order_total", "error_score", "error_total"),
+    "activity1": ("reading_score", "writing_completed"),
+    "activity2": ("interviews_completed",),
+}
+
+
+LABELS = {
+    "vocabulary_questions": "어휘 풀이 수",
+    "vocabulary_correct": "어휘 정답 수",
+    "vocabulary_reviewed": "복습한 단어 수",
+    "vocabulary_seconds": "어휘 학습 시간 (초)",
+    "grammar_score": "문법 점수",
+    "grammar_total": "문법 배점",
+    "grammar_wh_score": "의문사 점수",
+    "grammar_wh_total": "의문사 배점",
+    "grammar_ord_score": "서수 점수",
+    "grammar_ord_total": "서수 배점",
+    "grammar_order_score": "어순 점수",
+    "grammar_order_total": "어순 배점",
+    "grammar_error_score": "오류 찾기 점수",
+    "grammar_error_total": "오류 찾기 배점",
+    "activity1_reading_score": "Reading 점수 (6점 만점)",
+    "activity1_writing_completed": "Writing 기록 있음 (1)",
+    "activity2_interviews_completed": "완료 인터뷰 수 (5명)",
+}
+
+
+def connect(url):
+    if url.startswith(("postgres://", "postgresql://")):
+        url = "postgresql+psycopg://" + url.split("://", 1)[1]
+    engine = create_engine(url, pool_pre_ping=True)
+    with engine.begin() as connection:
+        connection.execute(text("""
+            CREATE TABLE IF NOT EXISTS birthday_students (
+                class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
+                salt TEXT NOT NULL, pin_hash TEXT NOT NULL,
+                PRIMARY KEY (class_id, student_id)
+            )
+        """))
+        connection.execute(text("""
+            CREATE TABLE IF NOT EXISTS birthday_snapshots (
+                class_id VARCHAR(24) NOT NULL, student_id VARCHAR(24) NOT NULL,
+                page VARCHAR(20) NOT NULL, metrics TEXT NOT NULL, updated_at TEXT NOT NULL,
+                PRIMARY KEY (class_id, student_id, page)
+            )
+        """))
+    return engine
+
+
+def pin_hash(pin, salt):
+    return hashlib.pbkdf2_hmac("sha256", pin.encode(), bytes.fromhex(salt), 600_000).hex()
+
+
+def sign_in(engine, class_id, student_id, pin):
+    if not (ID.fullmatch(class_id) and ID.fullmatch(student_id) and re.fullmatch(r"[0-9]{6,12}", pin)):
+        return False
+    params = {"class_id": class_id, "student_id": student_id}
+    query = text("""SELECT salt, pin_hash FROM birthday_students
+                    WHERE class_id=:class_id AND student_id=:student_id""")
+    with engine.begin() as connection:
+        account = connection.execute(query, params).first()
+        if account is None:
+            salt = secrets.token_hex(16)
+            connection.execute(text("""
+                INSERT INTO birthday_students VALUES (:class_id,:student_id,:salt,:digest)
+                ON CONFLICT (class_id,student_id) DO NOTHING
+            """), {**params, "salt": salt, "digest": pin_hash(pin, salt)})
+            account = connection.execute(query, params).one()
+    return hmac.compare_digest(account.pin_hash, pin_hash(pin, account.salt))
+
+
+def save_snapshot(engine, student, page, data):
+    if page not in METRICS or not isinstance(data, dict):
+        return
+    filtered = {key: value for key in METRICS[page]
+                if type(value := data.get(key)) is int and 0 <= value <= 10_000_000}
+    if not filtered:
+        return
+    params = {"class_id": student["class_id"], "student_id": student["student_id"],
+              "page": page, "metrics": json.dumps(filtered),
+              "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    with engine.begin() as connection:
+        connection.execute(text("""
+            INSERT INTO birthday_snapshots VALUES (:class_id,:student_id,:page,:metrics,:updated)
+            ON CONFLICT (class_id,student_id,page) DO UPDATE
+            SET metrics=excluded.metrics, updated_at=excluded.updated_at
+        """), params)
+
+
+def dashboard_rows(engine):
+    with engine.connect() as connection:
+        rows = connection.execute(text("""
+            SELECT s.class_id,s.student_id,p.page,p.metrics,p.updated_at
+            FROM birthday_students s LEFT JOIN birthday_snapshots p
+            ON s.class_id=p.class_id AND s.student_id=p.student_id
+            ORDER BY s.class_id,s.student_id,p.page
+        """)).mappings().all()
+    students = {}
+    for row in rows:
+        key = (row["class_id"], row["student_id"])
+        student = students.setdefault(key, {"반": key[0], "학생 ID": key[1], "최근 저장 (UTC)": ""})
+        if row["page"]:
+            values = json.loads(row["metrics"])
+            student.update({
+                LABELS[f"{row['page']}_{name}"]: value for name, value in values.items()
+                if f"{row['page']}_{name}" in LABELS
+            })
+            if row["page"] == "vocabulary" and values.get("questions"):
+                student["어휘 정답률 (%)"] = round(100 * values.get("correct", 0) / values["questions"], 1)
+            if row["page"] == "grammar" and values.get("total"):
+                student["문법 정답률 (%)"] = round(100 * values.get("score", 0) / values["total"], 1)
+            student["최근 저장 (UTC)"] = max(student["최근 저장 (UTC)"], row["updated_at"])
+    return list(students.values())
