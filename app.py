@@ -19,7 +19,6 @@ PAGES = {
     "activity2": "Final_Learning_Activity_1.html",
 }
 st.set_page_config(page_title="Birthday English", page_icon="🎂", layout="wide")
-hub = components.declare_component("birthday_hub", path=str(ROOT / "frontend"))
 
 
 def setting(name, default=""):
@@ -91,8 +90,14 @@ def student_app(engine):
         missing.append("frontend/index.html")
     if missing:
         st.error("배포에 필요한 파일을 확인해 주세요.")
-        st.code("\n".join(missing))
+        st.code("\n".join(missing), language="text")
+        st.markdown(
+            "GitHub에서 `frontend/index.html`과 `html/` 폴더가 "
+            "`app.py`와 같은 위치에 있는지 확인해 주세요."
+        )
         return
+
+    hub = components.declare_component("birthday_hub", path=str(ROOT / "frontend"))
 
     st.html("""
     <style>
