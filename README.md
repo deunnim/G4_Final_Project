@@ -45,8 +45,10 @@ TEACHER_PASSWORD = "교사만-사용할-별도의-비밀번호"
 
 - 홈과 메뉴는 `frontend/index.html`에 있습니다. 소개 영상은 이 파일의
   Introduction 영역에 추가합니다.
-- Activity 1은 문단별 듣기와 쓰기, Activity 2는 생일 탐정 인터뷰입니다.
+- Activity 1은 생일 탐정 인터뷰, Activity 2는 문단별 듣기와 쓰기입니다.
   첨부 당시 파일명은 `html/` 폴더 안에 유지했습니다.
 - Vocabulary 레포트에서 PDF 버튼을 누르고 인쇄 창에서 PDF로 저장합니다.
 - Activity 2에서 **말하기 시작**은 음성 인식용, **내 목소리 녹음**은 다시 듣기용입니다.
   배포 주소에서는 HTTPS와 브라우저 마이크 권한이 필요합니다.
+
+- Review에는 네 활동의 복습 자료와 로그인한 학생의 저장된 요약 기록을 표시합니다.

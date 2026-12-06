@@ -10,7 +10,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 from sqlalchemy.exc import SQLAlchemyError
 
-from storage import connect, dashboard_rows, register_student, save_snapshot, sign_in
+from storage import connect, dashboard_rows, register_student, save_snapshot, sign_in, student_snapshots
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {
@@ -199,6 +199,7 @@ def student_app(engine):
     </style>
     """)
     event = hub(documents=documents, student=student,
+                saved_metrics=student_snapshots(engine, student),
                 notice=st.session_state.get("notice", ""),
                 acknowledged=st.session_state.get("event_id"),
                 key="birthday_main", default=None)

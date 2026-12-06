@@ -146,6 +146,15 @@ def save_snapshot(engine, student, page, data):
         """), params)
 
 
+def student_snapshots(engine, student):
+    with engine.connect() as connection:
+        rows = connection.execute(text("""
+            SELECT page, metrics FROM birthday_snapshots
+            WHERE class_id=:class_id AND student_id=:student_id
+        """), {"class_id": student["class_id"], "student_id": student["student_id"]})
+        return {row.page: json.loads(row.metrics) for row in rows}
+
+
 def dashboard_rows(engine):
     with engine.connect() as connection:
         rows = connection.execute(text("""
