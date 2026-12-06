@@ -80,9 +80,8 @@ def register_student(engine, class_id, student_id, name):
         inserted = connection.execute(text("""
             INSERT INTO birthday_student_names VALUES (:class_id,:student_id,:name)
             ON CONFLICT (class_id,student_id) DO NOTHING
-            RETURNING student_id
-        """), params).scalar_one_or_none()
-    return inserted is not None
+        """), params)
+        return inserted.rowcount == 1
 
 
 def sign_in(engine, class_id, student_id, name):

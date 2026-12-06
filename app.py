@@ -2,6 +2,7 @@ import csv
 import hmac
 import io
 import os
+import re
 import unicodedata
 from pathlib import Path
 
@@ -84,6 +85,22 @@ def teacher(engine):
                        buffer.getvalue().encode("utf-8-sig"), "birthday-learning.csv", "text/csv")
 
 
+def show_database_error(stage, error):
+    original = getattr(error, "orig", None)
+    code = getattr(original, "sqlstate", None) or getattr(original, "sqlite_errorname", None)
+    code = code if isinstance(code, str) and re.fullmatch(r"[A-Z0-9_]{1,40}", code) else type(error).__name__
+    if code in {"25006", "42501"} or code.startswith("SQLITE_READONLY"):
+        detail = "데이터베이스에 쓰기 권한이 없어요. PostgreSQL은 쓰기 권한이 있는 계정인지, SQLite는 서버에서 파일에 쓸 수 있는지 확인해 주세요."
+    elif code.startswith(("SQLITE_BUSY", "SQLITE_LOCKED")):
+        detail = "다른 요청이 데이터베이스를 사용 중이에요. 잠시 후 다시 시도해 주세요."
+    elif code in {"3F000", "42P01", "42703"}:
+        detail = "학습 기록 테이블 구조를 확인해 주세요."
+    else:
+        detail = "서버의 데이터베이스 설정을 확인해 주세요."
+    st.error(f"{stage} 중 데이터베이스 오류가 발생했어요. {detail}")
+    st.caption(f"진단 코드 · {code}")
+
+
 def student_login(engine):
     st.html("""
     <style>
@@ -117,12 +134,22 @@ def student_login(engine):
         st.error("학번과 이름을 모두 입력해 주세요.")
         return
     if mode == "회원가입":
-        if not register_student(engine, class_id, student_id, name):
+        try:
+            created = register_student(engine, class_id, student_id, name)
+        except SQLAlchemyError as error:
+            show_database_error("회원가입 저장", error)
+            return
+        if not created:
             st.error("이미 가입한 학번이거나 입력 형식이 잘못됐어요. 이미 가입했다면 로그인해 주세요.")
             return
         st.session_state.registration_finished = True
         st.rerun()
-    if not sign_in(engine, class_id, student_id, name):
+    try:
+        authenticated = sign_in(engine, class_id, student_id, name)
+    except SQLAlchemyError as error:
+        show_database_error("로그인 확인", error)
+        return
+    if not authenticated:
         st.error("등록된 학번과 이름을 확인해 주세요. 처음이라면 회원가입부터 진행하세요.")
         return
     st.session_state.student = {"class_id": class_id, "student_id": student_id, "name": name}
@@ -189,5 +216,5 @@ try:
         teacher(engine)
     else:
         student_app(engine)
-except SQLAlchemyError:
-    st.error("학습 기록 데이터베이스에 연결할 수 없어요. DATABASE_URL 설정을 확인해 주세요.")
+except SQLAlchemyError as error:
+    show_database_error("앱 시작 또는 기록 조회", error)
