@@ -178,6 +178,8 @@ and developing digital learning resources.]
 - Streamlit
 - GitHub
 - SQLAlchemy
+- Psycopg[binary]
+- Reportlab
 
 ### Generative AI
 
