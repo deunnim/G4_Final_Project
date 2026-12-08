@@ -28,17 +28,15 @@
 
 ## 2. Lesson Overview
 
-
-[Briefly introduce the lesson topic, target learners,
-and the overall purpose of your lesson.]
+ Our learning app, Happy Birthday Around the World, is designed to help students to learn about vocabulary and grammar related to the topic of birthday expressions and to develop their speech and composition skills. This app is based on the Chapter 3, which has the same name as it, and aimed to middle school students, especially grade 1. Students can learn vocabulary and grammar in a easier and more enjoyable way, and through two activities, they can have an opportunity to make some utterances and write down their own words.
 
 ### Learning Objectives
 
 By the end of the lesson, students will be able to:
 
-- [Learning objective related to Focus 1]
-- [Learning objective related to Focus 2]
-- [Additional learning objective, if needed]
+- speak some expressions about birthday fluently and identify birthday customs of many different countries in the world, which are addressed in Chapter 3.
+- identify contexts and after reading the passage of the Chapter 3 and write down their own experiences or plans of their own birthday proficiently.
+- make use of expressions such as the vocabulary and grammar addressed in the Chapter 3.
 
 ## 3. Lesson Plan
 
@@ -48,16 +46,17 @@ Adjust the stages and time allocation as needed.]
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
 | Introduction | [ ] min | | | |
+| Vocabulary & Grammar | [ ] min | | | |
 | Learning Activity 1 | [ ] min | | | |
 | Learning Activity 2 | [ ] min | | | |
 | Review and Assessment | [ ] min | | | |
-| **Total** | **[ ] min** | | | |
+| **Total** | **45 min** | | | |
 
 ## 4. Learning Activities
 
-### 4.1. Learning Focus 1: [Language Learning Area]
+### 4.1. Learning Focus 1: Speaking
 
-**Activity Title:** [Title]
+**Activity Title:** Birthday Detectives
 
 **Learning Objective**
 
@@ -127,20 +126,19 @@ Add or remove pages as needed.]
 
 | Page | Main Content and Function |
 |---|---|
-| Home | [Lesson introduction and navigation] |
-| [Page title] | [Content and purpose] |
+| Home | This page contains the lesson introduction and navigation |
+| Instruction: How to use | [Content and purpose] |
 | [Page title] | [Content and purpose] |
 | [Page title] | [Content and purpose] |
 
 ## 6. Video Tour
 
-- **Video title:** [Title]
+- **Video title:** 
 - **Duration:** [3–5 minutes]
 - **Language:** English
 - **Video link:** [Insert link]
 
-[Briefly describe what visitors can learn from your
-guided tour of the website.]
+Any visitors can learn what purpose of this learning app is, how to use it, and what contents and activities they are going to do.
 
 ## 7. Design Rationale
 
@@ -177,11 +175,11 @@ and developing digital learning resources.]
 
 - Streamlit
 - GitHub
-- [Other tools, if used]
+- SQLAlchemy
 
 ### Generative AI
 
-- AI tools used: [Names of AI tools]
+- AI tools used: ChatGPT
 - Conversation share link(s): [Insert link(s)]
 - Conversation log PDF(s): [Filename(s) or link(s)]
 
