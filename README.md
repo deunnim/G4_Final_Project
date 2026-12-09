@@ -1,4 +1,4 @@
-# 🎓 Final Project: [Project Title]
+# 🎓 Final Project: [HBD Around the World]
 
 > **Template Instructions**
 >
