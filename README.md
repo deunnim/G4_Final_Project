@@ -33,14 +33,11 @@
 
 By the end of the lesson, students will be able to:
 
-- speak some expressions about birthday fluently and identify birthday customs of many different countries in the world, which are addressed in Chapter 3.
-- identify contexts and after reading the passage of the Chapter 3 and write down their own experiences or plans of their own birthday proficiently.
-- make use of expressions such as the vocabulary and grammar addressed in the Chapter 3.
+- speak some expressions about birthday fluently and identify birthday customs of many different countries in the world, which are addressed in Chapter 5.
+- identify contexts and after reading the passage of the Chapter 5 and write down their own experiences or plans of their own birthday proficiently.
+- make use of expressions such as the vocabulary and grammar addressed in the Chapter 5.
 
 ## 3. Lesson Plan
-
-[Describe the overall sequence of your lesson.
-Adjust the stages and time allocation as needed.]
 
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
@@ -77,25 +74,27 @@ In this activity, there are five participants from different countries in the wo
 
 **Digital Resources**
 
-- [Name or link of the app or digital resource]
+- [[Streamlit app]](https://happyb-day.streamlit.app/)
 - [How does the resource support learning?]
 
 **Assessment and Feedback**
 
-- Learners: [How will learners check their own learning?]
+- Learners: They can record their speech and check their fluency and pronunciation by replaying it.
 - Teacher: [How will the teacher monitor and assess learning?]
 
-### 4.2. Learning Focus 2: [Language Learning Area]
+### 4.2. Learning Focus 2: Writing
 
 **Activity Title:** Birthday Surprise & My Birthday Story
 
 **Learning Objective**
 
+Through this activity, students will be able to speak questions about when their opponents' birthday is and what birthday customs they have.
+
 [What will students learn through this activity?]
 
 **Activity Description**
 
-[Briefly describe the activity and how it works.]
+The activity consists of two subtypes. On the one hand, students can read the passage of the chapter and write down the most appropriate answers
 
 **Teacher Activities**
 
@@ -109,7 +108,7 @@ In this activity, there are five participants from different countries in the wo
 
 **Digital Resources**
 
-- [Name or link of the app or digital resource]
+- [[Streamlit app]](https://happyb-day.streamlit.app/)
 - [How does the resource support learning?]
 
 **Assessment and Feedback**
@@ -119,18 +118,15 @@ In this activity, there are five participants from different countries in the wo
 
 ## 5. Website Structure
 
-[Introduce the main pages of your Streamlit website
-and explain how they relate to your lesson plan.
-Add or remove pages as needed.]
-
 | Page | Main Content and Function |
 |---|---|
-| Home | This page contains the lesson introduction and navigation. |
+| Home | This page contains its title. |
 | Instruction: How to use | This page contains how students will use this learning app and what order would be best to learn the learning contents of the chapter. |
-| Vocabulary | This page contains fourteen words which is in the vocabulary of  |
-| Grammar | [Content and purpose] |
-| Grammar | [Content and purpose] |
-| Grammar | [Content and purpose] |
+| Vocabulary | This page contains fourteen words which is in the vocabulary of the chapter. Students can learn these words by moemorizing, practicing, taking an actual test, and reviewing their mistakes. |
+| Grammar | This page contains two important grammars addressed by the chapter: wh words and ordinal numbers. Students can learn these words by moemorizing, practicing, taking an actual test, and reviewing their mistakes. |
+| Learning Activity 1 · Speaking | [Content and purpose] |
+| Learning Activity 2 · Reading & Writing | [Content and purpose] |
+| Review | [Content and purpose] |
 
 ## 6. Video Tour
 
@@ -143,18 +139,7 @@ Any visitors can learn what purpose of this learning app is, how to use it, and 
 
 ## 7. Design Rationale
 
-We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. Since these two focuses are based on and related to the chapter,  We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to We can make our lesson suitable for the target
-
-[Explain the educational reasons behind your lesson
-and website design.]
-
-Consider the following questions:
-
-- Why did you choose these two learning focuses?
-- How are the two learning focuses connected?
-- Why did you choose these particular learning activities?
-- How do digital resources enhance students' learning?
-- What makes your lesson suitable for the target learners?
+We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. Since these two focuses are based on and related to the chapter,  We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to We can make our lesson suitable for the target learners by conbining vocabulary and grammar with some enjoyble but educational activities which can reinforce students' speaking and writing skills.
 
 ## 8. Group Reflection
 
