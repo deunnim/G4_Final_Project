@@ -19,7 +19,7 @@
 | Selected textbook lesson | Lesson 5 |
 | Lesson topic | Happy Birthday Around the World |
 | Target learners | Middle school student (Grade 1) |
-| Lesson duration | [e.g., 50 minutes] |
+| Lesson duration | 50 minutes |
 | Learning Focus 1 | Speaking |
 | Learning Focus 2 | Writing |
 | Streamlit website | [[Website link]](https://happyb-day.streamlit.app/) |
@@ -41,11 +41,11 @@ By the end of the lesson, students will be able to:
 
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
-| Introduction | 5 min | | | |
-| Vocabulary & Grammar | 10 min | | | |
-| Learning Activity 1 | 15 min | | | |
-| Learning Activity 2 | 15 min | | | |
-| Review and Assessment | 5 min | | | |
+| Introduction | 5 min | introducing the lesson topic | paying an attention to the teacher | instruction video |
+| Vocabulary & Grammar | 12 min | introducing target vocabulary and grammar | studying target vocabulary and grammar, enhancing their understanding | vocabulary&grammar learning, vocabulary quiz, grammar quiz |
+| Learning Activity 1 | 14 min | giving some hints to their students by making them recall some concepts | recording their speech, checking their fluency and pronunciation, understanding many birthday customs around the world | participant-guessing game |
+| Learning Activity 2 | 14 min | helping students to understand target vocabulary and grammar in the reading passage, encouraging students to identify the context and solve the problems | using contextual understanding to their answers, enhancing their writing skills | reading passage, solving problems, writing birthday experiences or plans |
+| Review and Assessment | 5 min | reviewing key learning points, monitoring and helping students' learning, providing feedback | noticing their mistakes or errors, enhancing their knowledge | the learning report, submitted outcomes |
 | **Total** | **50 min** | | | |
 
 ## 4. Learning Activities
@@ -64,23 +64,24 @@ In this activity, there are five participants from different countries in the wo
 
 **Teacher Activities**
 
-- [What will the teacher do?]
-- [How will the teacher guide or support learners?]
+- They can monitor while their students are recording their speech, and if needed, the corrective feedback could be given to them.
+- They can give some hints to their students by making them recall some concepts addressed by the chapter.
 
 **Learner Activities**
 
-- [What will the learners do?]
-- [How will they practice or demonstrate their learning?]
+- They can apply what they learned to game-like, conversational contexts and guess the answers through this.
+- They can record their speech and check their fluency and pronunciation by replaying it, and if they want, they can revise it and make a better outcome.
+- They can understand many birthday customs around the world not by memorizing them, but by acquiring them.
 
 **Digital Resources**
 
 - [[Streamlit app]](https://happyb-day.streamlit.app/)
-- [How does the resource support learning?]
+- Through this material, students will be interested in other countries' birthday customs in a natural manner.
 
 **Assessment and Feedback**
 
 - Learners: They can record their speech and check their fluency and pronunciation by replaying it.
-- Teacher: [How will the teacher monitor and assess learning?]
+- Teacher: They can monitor while their students are recording their speech and assess their results with the criterion of fluency and pronunciation after recording.
 
 ### 4.2. Learning Focus 2: Writing
 
@@ -92,26 +93,24 @@ Through this activity, students will be able to understand the context of the pa
 
 **Activity Description**
 
-The activity consists of two subtypes. On the one hand, students can read the passage of the chapter and write down the most appropriate answers
+The activity consists of two subtypes. On the one hand, students can read the passage of the chapter and write down the most appropriate answers according to their understanding and knowledge of the context. On the other hand, they can make complete sentences about their birthday experiences or plans on their own by using expressions they learned.
 
 **Teacher Activities**
 
-- Guide students in noticing target grammatical structures in the reading passage.
-Explain grammatical rules using contextualized example sentences.
-Demonstrate the relationship between grammatical forms and meanings.
-Guide students through grammar practice activities.
-Encourage students to use contextual hints and correct their own errors.
-Monitor students' learning results and provide corrective feedback.
+- They can help students to understand target vocabulary and grammar in the reading passage.
+- When their students are struggling, the teacher can encourage them to identify the context and solve the problems.
+- They can assess their students' learning results and provide some feedback, regardless of positive or negative one.
 
 **Learner Activities**
 
-- [What will the learners do?]
-- [How will they practice or demonstrate their learning?]
+- They can use contextual understanding to their answers.
+- They can enhance their writing skills by showing their creative ideas but by following the standard.
+- They can download their writings as PDF and compare them with their peers.
 
 **Digital Resources**
 
 - [[Streamlit app]](https://happyb-day.streamlit.app/)
-- [How does the resource support learning?]
+- Through this material, students will apply their knowledge of expressions to their own passage in a creative but less-difficult way.
 
 **Assessment and Feedback**
 
@@ -124,11 +123,11 @@ Monitor students' learning results and provide corrective feedback.
 |---|---|
 | Home | This page contains its title. |
 | Instruction: How to use | This page contains how students will use this learning app and what order would be best to learn the learning contents of the chapter. There is a video attached to help learners to know how to use this app. |
-| Vocabulary | This page contains fourteen words which is in the vocabulary of the chapter. Students can learn these words by moemorizing, practicing, taking an actual test, and reviewing their mistakes. |
-| Grammar | This page contains two important grammars addressed by the chapter: wh words and ordinal numbers. Students can learn these words by moemorizing, practicing, taking an actual test, and reviewing their mistakes. |
-| Learning Activity 1 · Speaking | [Content and purpose] |
-| Learning Activity 2 · Reading & Writing | [Content and purpose] |
-| Review | [Content and purpose] |
+| Vocabulary | This page contains fourteen words which is in the vocabulary of the chapter. Students can learn these words by memorizing, practicing, taking an actual test, and reviewing their mistakes. |
+| Grammar | This page contains two important grammars addressed by the chapter: wh words and ordinal numbers. Students can learn them by memorizing, watching videos explaining these features, taking an actual test, and reviewing their mistakes. |
+| Learning Activity 1 · Speaking | This page provides an activity utilzing their speech skills and understanding of the world's birthday customs |
+| Learning Activity 2 · Reading & Writing | This page provides an activity consisting of two subtypes: reading passage & writing their answers, and making full sentences about their birthday experiences or plans |
+| Review | This page shows the students' learning progress and result. |
 
 ## 6. Video Tour
 
