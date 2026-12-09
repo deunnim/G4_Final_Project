@@ -142,7 +142,7 @@ Any visitors can learn what purpose of this learning app is, how to use it, and 
 
 ## 7. Design Rationale
 
-We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. Since the two learning focuses are based on the We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to 
+We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. Since the two learning focuses are based on the content of the chapter, students can feel familiar to these focuses. We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to 
 
 [Explain the educational reasons behind your lesson
 and website design.]
