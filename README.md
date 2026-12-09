@@ -1,5 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36071749/README.md)
-
 # 🎓 Final Project: [Project Title]
 
 > **Template Instructions**
@@ -61,11 +59,11 @@ Adjust the stages and time allocation as needed.]
 
 **Learning Objective**
 
-[What will students learn through this activity?]
+Through this activity, students will be able to speak questions about when their opponents' birthday is and what birthday customs they have.
 
 **Activity Description**
 
-[Briefly describe the activity and how it works.]
+In this activity, there are five participants from different countries in the world. Students can be detectives, who identify which customs of countries the participants have. When they click one of the participants, they are given some questions to ask and they can actually record their speech and submit it. After interviewing their participants, they can guess what countries they are from. Likewise, they can learn many customs and happy-birthday expressions.
 
 **Teacher Activities**
 
@@ -89,7 +87,7 @@ Adjust the stages and time allocation as needed.]
 
 ### 4.2. Learning Focus 2: [Language Learning Area]
 
-**Activity Title:** [Title]
+**Activity Title:** Birthday Surprise & My Birthday Story
 
 **Learning Objective**
 
@@ -116,8 +114,8 @@ Adjust the stages and time allocation as needed.]
 
 **Assessment and Feedback**
 
-- Learners: [How will learners check their own learning?]
-- Teacher: [How will the teacher monitor and assess learning?]
+- Learners: They can download their writings as PDFs and get some feedback from the teacher.
+- Teacher: Since students submit their writings to the teacher, the teacher can assess the students' assignments and give some feedback to them.
 
 ## 5. Website Structure
 
@@ -127,10 +125,12 @@ Add or remove pages as needed.]
 
 | Page | Main Content and Function |
 |---|---|
-| Home | This page contains the lesson introduction and navigation |
-| Instruction: How to use | This page contains how to use |
-| [Page title] | [Content and purpose] |
-| [Page title] | [Content and purpose] |
+| Home | This page contains the lesson introduction and navigation. |
+| Instruction: How to use | This page contains how students will use this learning app and what order would be best to learn the learning contents of the chapter. |
+| Vocabulary | This page contains fourteen words which is in the vocabulary of  |
+| Grammar | [Content and purpose] |
+| Grammar | [Content and purpose] |
+| Grammar | [Content and purpose] |
 
 ## 6. Video Tour
 
@@ -143,7 +143,7 @@ Any visitors can learn what purpose of this learning app is, how to use it, and 
 
 ## 7. Design Rationale
 
-We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to 
+We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. Since these two focuses are based on and related to the chapter,  We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to We can make our lesson suitable for the target
 
 [Explain the educational reasons behind your lesson
 and website design.]
@@ -158,21 +158,13 @@ Consider the following questions:
 
 ## 8. Group Reflection
 
-[Reflect on your experience of designing a lesson
-and developing digital learning resources.]
-
-- What did your group learn from this project?
-- What challenges did you encounter, and how did you address them?
-- What would you improve before using this lesson
-  in an actual classroom?
+Through this final project, we could learn how AI-generated app can be added to our learning materials and how we can use a generative AI agentively and organize our own learning material. Moreover, we found that we should put a lot of effort into organizing our app, not just using AI-generated materials without agency. We had difficulty in converting html-based app into multi-page Python streamlit one, resulting in many errors and unexpected outcomes. However, after checking our app regularly and giving feedback about how it can be a better thing to each other, we could finally make our app successfully. Although AI must be improved and different from the current ones when we become teachers, we think we are different from our past and teachers who have not learned how to use AI in a classroom setting. So, we hope we can improve our skills to use and organize AI-based materials properly and agentively before using this lesson in an actual classroom.
 
 ## 9. Resources and AI Use
 
 ### Learning Materials and References
 
-- [Textbook information]
-- [External learning materials or websites, if used]
-- [Other references, if applicable]
+- [[Textbook information]](https://mk316.github.io/Lessons/lessons/lesson5/Lesson5.html#overview)
 
 ### Digital Tools
 
@@ -190,22 +182,22 @@ and developing digital learning resources.]
 
 ## 10. Final Project Checklist
 
-- [ ] Selected a textbook lesson
-- [ ] Identified two complementary learning focuses
-- [ ] Defined clear learning objectives
-- [ ] Developed a lesson plan
-- [ ] Built a multipage Streamlit app
-- [ ] Integrated digital learning activities
-- [ ] Tested page navigation and external links
-- [ ] Tested all learning activities and functions
-- [ ] Checked classroom usability
-- [ ] Deployed the app to Streamlit Cloud
-- [ ] Created a 3–5 minute video tour in English
-- [ ] Added the video link to the website
-- [ ] Prepared two representative activity demonstrations
-- [ ] Prepared the group presentation
-- [ ] Prepared AI conversation share links and PDFs for submission
-- [ ] Submit Final project link and files online
+- [x] Selected a textbook lesson
+- [x] Identified two complementary learning focuses
+- [x] Defined clear learning objectives
+- [x] Developed a lesson plan
+- [x] Built a multipage Streamlit app
+- [x] Integrated digital learning activities
+- [x] Tested page navigation and external links
+- [x] Tested all learning activities and functions
+- [x] Checked classroom usability
+- [x] Deployed the app to Streamlit Cloud
+- [x] Created a 3–5 minute video tour in English
+- [x] Added the video link to the website
+- [x] Prepared two representative activity demonstrations
+- [x] Prepared the group presentation
+- [x] Prepared AI conversation share links and PDFs for submission
+- [x] Submit Final project link and files online
 
 ---
 
