@@ -154,10 +154,6 @@ def lesson_document(key):
     return (ROOT / "lessons" / f"{key}.html").read_text(encoding="utf-8")
 
 
-def select_page(key, *, lesson=None):
-    st.session_state.birthday_page = (key, lesson)
-
-
 def teacher(engine):
     st.title("🎁 Birthday English · 교사용")
     if st.button("학생 로그인 화면으로"):
@@ -356,7 +352,7 @@ def make_writing_pdf(writing):
     return buffer.getvalue()
 
 
-def student_app(engine, page, document, routes):
+def student_app(engine, page, document):
     student = st.session_state.get("student")
     if student is None:
         student_login(engine)
@@ -427,9 +423,45 @@ def student_app(engine, page, document, routes):
     except SQLAlchemyError:
         st.session_state.notice = "기록을 저장하지 못했어요. 잠시 후 다시 시도해 주세요."
     if action == "logout" and not st.session_state.get("student"):
-        st.switch_page(routes["home"])
+        st.switch_page(PAGE_FILES["home"])
     if action == "navigate":
         destination = event.get("page")
-        if isinstance(destination, str) and destination in routes and destination != page:
-            st.switch_page(routes[destination])
+        if isinstance(destination, str) and destination in PAGE_FILES and destination != page:
+            st.switch_page(PAGE_FILES[destination])
     st.rerun()
+
+
+PAGE_FILES = {
+    "home": "pages/0_Home.py",
+    "introduction": "pages/1_Instruction.py",
+    "vocabulary": "pages/2_Vocabulary.py",
+    "grammar": "pages/3_Grammar.py",
+    "activity2": "pages/4_Activity_1_Speaking.py",
+    "activity1": "pages/5_Activity_2_Reading_Writing.py",
+    "review": "pages/6_Review.py",
+}
+
+
+def render_page(page_key, *, has_lesson=False):
+    try:
+        st.html("""
+        <style>
+        @media (max-width:760px) {
+          [data-testid="stAppViewContainer"] {background-color:#fffaf4;color-scheme:light}
+          [data-testid="stAppViewContainer"] :is(h1,h2,h3,p,span,label,input,button) {
+            color:#302530 !important;
+          }
+          [data-testid="stAppViewContainer"] :is(input,button,[data-baseweb="select"]>div) {
+            background-color:#fff4ec !important;
+          }
+          [data-testid="stAppViewContainer"] svg {color:#302530}
+        }
+        </style>
+        """)
+        engine = database(setting("DATABASE_URL").strip() or "sqlite:///" + str(ROOT / "birthday.sqlite3"))
+        if st.query_params.get("teacher") == "1":
+            teacher(engine)
+        else:
+            student_app(engine, page_key, lesson_document(page_key) if has_lesson else None)
+    except SQLAlchemyError as error:
+        show_database_error("앱 시작 또는 기록 조회", error)
