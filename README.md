@@ -29,7 +29,7 @@
 
 ## 2. Lesson Overview
 
- Our learning app, Happy Birthday Around the World, is designed to help students to learn about vocabulary and grammar related to the topic of birthday expressions and to develop their speech and composition skills. This app is based on the Chapter 3, which has the same name as it, and aimed to middle school students, especially grade 1. Students can learn vocabulary and grammar in a easier and more enjoyable way, and through two activities, they can have an opportunity to make some utterances and write down their own words.
+ Our learning app, Happy Birthday Around the World, is designed to help students to learn about vocabulary and grammar related to the topic of birthday expressions and to develop their speech and composition skills. This app is based on the Chapter 5, which has the same name as it, and aimed to middle school students, especially grade 1. Students can learn vocabulary and grammar in a easier and more enjoyable way, and through two activities, they can have an opportunity to make some utterances and write down their own words.
 
 ### Learning Objectives
 
