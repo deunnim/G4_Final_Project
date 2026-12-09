@@ -164,7 +164,7 @@ Through this final project, we could learn how AI-generated app can be added to 
 
 - AI tools used: ChatGPT, Claud
 - Conversation share link(s): [정든님](https://chatgpt.com/share/6b18ac63-0908-83ec-b659-2619e73dd408), [정해윤](https://chatgpt.com/share/6b18ab89-e1c0-83e8-951a-e0fc8eeb0653), [김수현](https://chatgpt.com/share/6b18ab89-1914-83ee-9923-1340158795e1), [박정휴](https://claude.ai/share/b5e87c64-fb1a-4335-9cf3-e0cb544a37cb)
-- Conversation log PDF(s): [Filename(s) or link(s)]
+- Conversation log PDF(s): [[Link]](https://github.com/deunnim/G4_Final_Project/tree/main/conversation_log)
 
 ## 10. Final Project Checklist
 
