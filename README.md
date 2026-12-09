@@ -36,7 +36,7 @@ By the end of the lesson, students will be able to:
 
 - speak some expressions about birthday fluently and identify birthday customs of many different countries in the world, which are addressed in Chapter 3.
 - identify contexts and after reading the passage of the Chapter 3 and write down their own experiences or plans of their own birthday proficiently.
-- make use of expressions such as the vocabulary and grammar addressed in the Chapter 3.
+- make use of expressions such as the vocabulary and grammar addressed in the Chapter 5.
 
 ## 3. Lesson Plan
 
@@ -142,7 +142,7 @@ Any visitors can learn what purpose of this learning app is, how to use it, and 
 
 ## 7. Design Rationale
 
-We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 3. We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to 
+We chose two learning focuses ㅡ speaking and writing ㅡ because students have little access to these two skills when they learn grammar and vocabulary addressed in the Chapter 5. Since the two learning focuses are based on the We wanted students to expand their ability to speak and write down the expressions not by just reading and memorizing the contents of the chapter, but by actually use their knowledge in the context of enjoyable game-like and diary-like activities, thus remaining in their memory more well. We designed this digital resource to 
 
 [Explain the educational reasons behind your lesson
 and website design.]
@@ -157,6 +157,7 @@ Consider the following questions:
 
 ## 8. Group Reflection
 
+ Through this final project, we have learned how to use digital tools to develop AI-generated learning app, which can be used as a learning material.
 [Reflect on your experience of designing a lesson
 and developing digital learning resources.]
 
@@ -169,7 +170,7 @@ and developing digital learning resources.]
 
 ### Learning Materials and References
 
-- [Textbook information]
+- [[Chapter 5]](https://mk316.github.io/Lessons/lessons/lesson5/Lesson5.html#overview)
 - [External learning materials or websites, if used]
 - [Other references, if applicable]
 
@@ -184,7 +185,7 @@ and developing digital learning resources.]
 ### Generative AI
 
 - AI tools used: ChatGPT
-- Conversation share link(s): [Insert link(s)]
+- Conversation share link(s): [정든님](https://chatgpt.com/share/6b18ac63-0908-83ec-b659-2619e73dd408), [정해윤](https://chatgpt.com/share/6b18ab89-e1c0-83e8-951a-e0fc8eeb0653), [김수현1](https://chatgpt.com/share/6b18ab89-1914-83ee-9923-1340158795e1), [김수현2]
 - Conversation log PDF(s): [Filename(s) or link(s)]
 
 ## 10. Final Project Checklist
