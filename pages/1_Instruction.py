@@ -1,5 +1,5 @@
 """Instruction: How to use."""
 
-from birthday_common import select_page
+from birthday_common import render_page
 
-select_page("introduction")
+render_page("introduction")

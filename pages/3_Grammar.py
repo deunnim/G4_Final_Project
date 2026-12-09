@@ -1,5 +1,5 @@
 """Grammar."""
 
-from birthday_common import lesson_document, select_page
+from birthday_common import render_page
 
-select_page("grammar", lesson=lesson_document("grammar"))
+render_page("grammar", has_lesson=True)

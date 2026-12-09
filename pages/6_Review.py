@@ -1,5 +1,5 @@
 """Review."""
 
-from birthday_common import select_page
+from birthday_common import render_page
 
-select_page("review")
+render_page("review")

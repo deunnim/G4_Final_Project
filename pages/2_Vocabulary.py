@@ -1,5 +1,5 @@
 """Vocabulary."""
 
-from birthday_common import lesson_document, select_page
+from birthday_common import render_page
 
-select_page("vocabulary", lesson=lesson_document("vocabulary"))
+render_page("vocabulary", has_lesson=True)

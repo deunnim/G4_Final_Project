@@ -1,5 +1,5 @@
 """Activity 2 · Reading & Writing."""
 
-from birthday_common import lesson_document, select_page
+from birthday_common import render_page
 
-select_page("activity1", lesson=lesson_document("activity1"))
+render_page("activity1", has_lesson=True)
