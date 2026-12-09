@@ -32,6 +32,7 @@ button:focus-visible{outline:3px solid #8b3960;outline-offset:2px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:18px}
 .tiles button{text-align:left;background:#fff0f4}
 iframe{display:block;width:100%;height:100%;border:0;border-radius:15px;background:white}
+#instruction-video{width:100%;max-width:960px;height:auto;min-height:200px;aspect-ratio:16/9;margin:0 auto 1rem;background:#161616}
 #lessons{min-width:0;height:100%}
 [hidden]{display:none!important}
 li{margin-block:.3em}
@@ -139,6 +140,12 @@ li{margin-block:.3em}
 </section>
 <section id="introduction" class="card" hidden>
   <h2 tabindex="-1">Instruction: How to use</h2>
+  <iframe id="instruction-video"
+          data-src="https://www.youtube.com/embed/nCsoXDwXNos?playsinline=1"
+          title="Birthday English instruction video"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen></iframe>
   <ol>
     <li><b>Vocabulary</b>에서 생일과 풍습을 설명하는 단어를 익혀요.</li>
     <li><b>Grammar</b>에서 의문사로 질문하는 법과 서수로 날짜를 말하는 법을 연습해요.</li>
@@ -146,7 +153,6 @@ li{margin-block:.3em}
     <li><b>Activity 2 · Reading &amp; Writing</b>에서 이야기를 읽고 내 생일에 관한 영어 문단을 써요.</li>
     <li><b>Review</b>에서 네 활동의 복습 자료와 내 학습 리포트를 확인해요.</li>
   </ol>
-  <!-- Add the introduction video here. -->
   <button type="button" class="primary" data-open="vocabulary">Vocabulary로 →</button>
 </section>
 <section id="review" class="card" hidden>
@@ -392,6 +398,12 @@ function openPage(key, view) {
     previous.contentWindow.dispatchEvent(new Event("lessonpause"));
   }
   if (current !== key) $("page-content").scrollTop = 0;
+  const instructionVideo = $("instruction-video");
+  if (key === "introduction" && !instructionVideo.hasAttribute("src")) {
+    instructionVideo.src = instructionVideo.dataset.src;
+  } else if (current === "introduction" && key !== "introduction") {
+    instructionVideo.removeAttribute("src");
+  }
   current = key;
   setMenuCollapsed(narrowMenu.matches && key!=="home");
   if (key === "review") renderReport();
