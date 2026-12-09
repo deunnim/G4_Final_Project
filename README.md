@@ -23,7 +23,7 @@
 | Learning Focus 1 | Speaking |
 | Learning Focus 2 | Writing |
 | Streamlit website | [[Website link]](https://happyb-day.streamlit.app/) |
-| Video tour | [Video link] |
+| Video tour | [Video link](https://www.youtube.com/watch?v=nCsoXDwXNos) |
 
 ## 2. Lesson Overview
 
@@ -131,9 +131,9 @@ The activity consists of two subtypes. On the one hand, students can read the pa
 ## 6. Video Tour
 
 - **Video title:** 
-- **Duration:** [3–5 minutes]
+- **Duration:** 4:15
 - **Language:** English
-- **Video link:** [Insert link]
+- **Video link:** [[Link]](https://www.youtube.com/watch?v=nCsoXDwXNos)
 
 Any visitors can learn what purpose of this learning app is, how to use it, and what contents and activities they are going to do.
 
