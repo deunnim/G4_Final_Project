@@ -23,7 +23,7 @@
 | Learning Focus 1 | Speaking |
 | Learning Focus 2 | Writing |
 | Streamlit website | [[Website link]](https://happyb-day.streamlit.app/) |
-| Video tour | [Video link](https://www.youtube.com/watch?v=nCsoXDwXNos) |
+| Video tour | [[Video link]](https://www.youtube.com/watch?v=nCsoXDwXNos) |
 
 ## 2. Lesson Overview
 
@@ -41,11 +41,11 @@ By the end of the lesson, students will be able to:
 
 | Stage | Time | Teacher Activities | Learner Activities | Digital Resources |
 |---|---:|---|---|---|
-| Introduction | [ ] min | | | |
-| Vocabulary & Grammar | [ ] min | | | |
-| Learning Activity 1 | [ ] min | | | |
-| Learning Activity 2 | [ ] min | | | |
-| Review and Assessment | [ ] min | | | |
+| Introduction | 5 min | | | |
+| Vocabulary & Grammar | 10 min | | | |
+| Learning Activity 1 | 15 min | | | |
+| Learning Activity 2 | 15 min | | | |
+| Review and Assessment | 5 min | | | |
 | **Total** | **50 min** | | | |
 
 ## 4. Learning Activities
@@ -88,9 +88,7 @@ In this activity, there are five participants from different countries in the wo
 
 **Learning Objective**
 
-Through this activity, students will be able to speak questions about when their opponents' birthday is and what birthday customs they have.
-
-[What will students learn through this activity?]
+Through this activity, students will be able to understand the context of the passage and write down their answers to the questions which require their understanding. Also, they will be able to make their own compositions by using expressions they learned.
 
 **Activity Description**
 
@@ -98,8 +96,12 @@ The activity consists of two subtypes. On the one hand, students can read the pa
 
 **Teacher Activities**
 
-- [What will the teacher do?]
-- [How will the teacher guide or support learners?]
+- Guide students in noticing target grammatical structures in the reading passage.
+Explain grammatical rules using contextualized example sentences.
+Demonstrate the relationship between grammatical forms and meanings.
+Guide students through grammar practice activities.
+Encourage students to use contextual hints and correct their own errors.
+Monitor students' learning results and provide corrective feedback.
 
 **Learner Activities**
 
@@ -121,7 +123,7 @@ The activity consists of two subtypes. On the one hand, students can read the pa
 | Page | Main Content and Function |
 |---|---|
 | Home | This page contains its title. |
-| Instruction: How to use | This page contains how students will use this learning app and what order would be best to learn the learning contents of the chapter. |
+| Instruction: How to use | This page contains how students will use this learning app and what order would be best to learn the learning contents of the chapter. There is a video attached to help learners to know how to use this app. |
 | Vocabulary | This page contains fourteen words which is in the vocabulary of the chapter. Students can learn these words by moemorizing, practicing, taking an actual test, and reviewing their mistakes. |
 | Grammar | This page contains two important grammars addressed by the chapter: wh words and ordinal numbers. Students can learn these words by moemorizing, practicing, taking an actual test, and reviewing their mistakes. |
 | Learning Activity 1 · Speaking | [Content and purpose] |
@@ -130,7 +132,7 @@ The activity consists of two subtypes. On the one hand, students can read the pa
 
 ## 6. Video Tour
 
-- **Video title:** 
+- **Video title:** Instruction
 - **Duration:** 4:15
 - **Language:** English
 - **Video link:** [[Link]](https://www.youtube.com/watch?v=nCsoXDwXNos)
