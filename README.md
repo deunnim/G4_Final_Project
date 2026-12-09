@@ -21,7 +21,7 @@
 | Selected textbook lesson | Lesson 5 |
 | Lesson topic | Happy Birthday Around the World |
 | Target learners | Middle school student (Grade 1) |
-| Lesson duration | [e.g., 45 minutes] |
+| Lesson duration | [e.g., 50 minutes] |
 | Learning Focus 1 | Speaking |
 | Learning Focus 2 | Writing |
 | Streamlit website | [[Website link]](https://happyb-day.streamlit.app/) |
@@ -51,7 +51,7 @@ Adjust the stages and time allocation as needed.]
 | Learning Activity 1 | [ ] min | | | |
 | Learning Activity 2 | [ ] min | | | |
 | Review and Assessment | [ ] min | | | |
-| **Total** | **45 min** | | | |
+| **Total** | **50 min** | | | |
 
 ## 4. Learning Activities
 
@@ -128,7 +128,7 @@ Add or remove pages as needed.]
 | Page | Main Content and Function |
 |---|---|
 | Home | This page contains the lesson introduction and navigation |
-| Instruction: How to use | [Content and purpose] |
+| Instruction: How to use | This page contains how to use |
 | [Page title] | [Content and purpose] |
 | [Page title] | [Content and purpose] |
 
