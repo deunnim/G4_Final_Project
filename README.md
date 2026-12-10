@@ -76,7 +76,7 @@ In this activity, there are five participants from different countries in the wo
 **Digital Resources**
 
 - [[Streamlit app]](https://happyb-day.streamlit.app/)
-- Through this material, students will be interested in other countries' birthday customs in a natural manner. They can record their speech, and their audio files will be saved in the SQLAlchemy.
+- Through this material, students will be interested in other countries' birthday customs in a natural manner. They can record their speech, and their audio files will be saved in the SQlite.
 
 **Assessment and Feedback**
 
